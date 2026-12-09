@@ -9,19 +9,31 @@
     <meta name="apple-mobile-web-app-title" content="F1 107%">
     
     <title>F1 107% Calculator</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://kanrog.com/kit.css">
+    <link rel="stylesheet" href="https://kanrog.com/theme.css">
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
 </head>
-<body>
+<body class="k">
+<header class="k-wrap k-bar">
+    <a class="k-brand" href="https://kanrog.com/"><img src="https://kanrog.com/Kanrog%20LOGO%20wtext.png" alt="Kanrog Creations logo"><span>KANROG CREATIONS</span></a>
+    <nav class="k-links"><a class="k-home" href="https://kanrog.com/#software">← All projects</a></nav>
+</header>
 
-<div class="container">
-    <h2>107% Calculator</h2>
-    
+<main class="k-wrap app">
+<section class="k-hero">
+    <img class="app-icon" src="icon.svg" alt="">
+    <h1>107% Calculator</h1>
+    <p>Enter the fastest Q1 lap to get the Formula 1 qualifying cut-off.</p>
+</section>
+
+<div class="k-box container">
     <label>Fastest Q1 Lap</label>
     <div class="time-inputs">
-        <input type="number" id="min" value="1">
-        <input type="number" id="sec" value="30">
-        <input type="number" id="ms" value="000">
+        <input type="number" id="min" value="1" aria-label="Minutes" inputmode="numeric">
+        <input type="number" id="sec" value="30" aria-label="Seconds" inputmode="numeric">
+        <input type="number" id="ms" value="000" aria-label="Milliseconds" inputmode="numeric">
     </div>
 
     <div class="results">
@@ -30,22 +42,25 @@
         <div id="offsetValue">Offset: +6.300s</div>
     </div>
 
-    <button class="btn-save" onclick="saveToHistory()">Save Lap</button>
+    <button class="k-btn btn-save" onclick="saveToHistory()">Save Lap</button>
 
     <div class="history-section">
         <label>Recent Sessions</label>
         <div id="historyList"></div>
     </div>
 
-    <div class="info-section">
+</div>
+
+<div class="k-box info-section">
         <h3>About the 107% Rule</h3>
         <p>The 107% Rule (Article 35.1) ensures all cars on the grid are fast enough to compete safely. It prevents significantly slower cars from interfering with leaders during a race.</p>
         
         <p><strong>The Math:</strong> Any driver failing to set a lap within 107% of the fastest Q1 time is technically disqualified. In the 2026 season, managing new power unit energy modes makes this threshold more critical for backmarkers and newcomers like Audi and Cadillac.</p>
         
         <p><strong>Exceptions:</strong> The rule is waived if the session is declared "Wet." Stewards may also grant permission to race based on competitive pace shown in Free Practice (FP1-FP3).</p>
-    </div>
 </div>
+</main>
+<footer class="k-foot">A <a href="https://kanrog.com/">Kanrog Creations</a> project · <a href="https://github.com/Kanrog/F1-107-calc" target="_blank" rel="noopener">Source on GitHub</a></footer>
 
 <script>
     const minIn = document.getElementById('min');

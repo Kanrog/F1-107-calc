@@ -1,139 +1,30 @@
-:root {
-    --f1-red: #e10600;
-    --dark-bg: #15151e;
-    --card-bg: #1f1f27;
-    --text-white: #ffffff;
-    --text-gray: #949498;
-    --border: #38383f;
-    color-scheme: dark; /* Helps mobile browsers understand the theme */
-}
+/* F1 107% Calculator — shared Kanrog kit (kanrog.com/kit.css) + site theme colours.
+   Project accents come from the app icon: F1 red and its dark navy. */
+body{--accent:#e10600;--on-accent:#fff;--accent2:#15151e;--on-accent2:#fff;--f1-red:#e10600}
+body.k{padding-bottom:env(safe-area-inset-bottom)}
+.app{max-width:520px;display:flex;flex-direction:column;gap:30px}
+.k-hero{--c:30px;padding:28px 30px 30px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
+.k-hero h1{font-size:2rem;margin:0}
+.k-hero p{grid-column:1/-1;margin-top:10px;font-size:1rem}
+.app-icon{width:52px;height:52px}
+.container,.info-section{--c:22px}
 
-body {
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--dark-bg);
-    color: var(--text-white);
-    margin: 0;
-    padding: env(safe-area-inset-top) 20px 20px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    box-sizing: border-box;
-}
-
-.container {
-    width: 100%;
-    max-width: 400px;
-    background: var(--card-bg);
-    padding: 20px;
-    border-radius: 12px;
-    border-top: 4px solid var(--f1-red);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    margin-top: 20px;
-    box-sizing: border-box;
-}
-
-h2 { 
-    text-transform: uppercase; 
-    font-size: 1rem; 
-    margin-top: 0; 
-    border-bottom: 1px solid var(--border); 
-    padding-bottom: 10px; 
-}
-
-label { 
-    display: block; 
-    color: var(--text-gray); 
-    font-size: 0.75rem; 
-    margin-bottom: 8px; 
-    text-transform: uppercase; 
-}
-
-.time-inputs { 
-    display: flex; 
-    gap: 8px; 
-    align-items: center; 
-    margin-bottom: 20px; 
-}
-
-input {
-    background: #2b2b35;
-    border: 1px solid var(--border);
-    color: white;
-    padding: 12px;
-    border-radius: 6px;
-    font-size: 1.2rem;
-    width: 100%;
-    text-align: center;
-    -webkit-appearance: none;
-}
-
-.btn-save {
-    width: 100%;
-    background: var(--f1-red);
-    color: white;
-    border: none;
-    padding: 15px;
-    border-radius: 6px;
-    font-weight: bold;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-    cursor: pointer;
-}
-
-.btn-save:active {
-    background: #b80500;
-}
-
-.results {
-    background: #15151e;
-    padding: 15px;
-    border-radius: 8px;
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-#targetTime { font-size: 2.2rem; font-weight: 800; color: var(--f1-red); }
-#offsetValue { color: var(--text-gray); font-size: 0.9rem; margin-top: 5px; }
-
-.history-section { border-top: 1px solid var(--border); padding-top: 15px; }
-
-.history-item {
-    display: flex;
-    justify-content: space-between;
-    background: #2b2b35;
-    padding: 10px;
-    border-radius: 4px;
-    margin-bottom: 6px;
-    font-size: 0.85rem;
-}
-
-.hist-label { color: var(--text-gray); }
-
-/* Styling for the new description section */
-.info-section {
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    font-size: 0.85rem;
-    line-height: 1.5;
-    color: var(--text-gray);
-    text-align: left;
-}
-
-.info-section h3 {
-    color: var(--text-white);
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-    letter-spacing: 0.5px;
-}
-
-.info-section p {
-    margin-bottom: 12px;
-}
-
-.info-section strong {
-    color: var(--f1-red);
-    font-weight: 600;
-}
+label{display:block;font-size:.78rem;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+.time-inputs{display:flex;gap:8px;align-items:center;margin-bottom:22px}
+body.k .time-inputs input{width:100%;font-size:1.35rem;text-align:center;font-weight:700;-webkit-appearance:none;appearance:textfield}
+.results{background:var(--accent2);color:#fff;padding:16px;text-align:center;margin-bottom:22px;
+ clip-path:polygon(0 0,calc(100% - 12px) 0,100% 16px,100% 100%,15px 100%,0 calc(100% - 16px))}
+.results label{color:#fff;opacity:.75}
+#targetTime{font-size:2.4rem;font-weight:700;color:#fff;letter-spacing:-.02em}
+#targetTime::after{content:"";display:block;width:56px;height:5px;background:var(--f1-red);margin:6px auto 0}
+#offsetValue{opacity:.8;font-size:.9rem;margin-top:6px}
+.btn-save{width:100%;padding:14px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:22px;--fill:var(--f1-red)}
+.history-section{border-top:var(--o) solid var(--ink);padding-top:16px}
+.history-item{display:flex;justify-content:space-between;background:var(--tint);border:2px solid var(--ink);padding:9px 12px;margin-bottom:8px;font-size:.9rem}
+.hist-label{opacity:.6}
+.info-section{font-size:.92rem;line-height:1.6}
+.info-section h3{margin:0 0 12px;font-size:1.05rem;text-transform:uppercase;letter-spacing:.04em}
+.info-section p{margin:0 0 12px}
+.info-section p:last-child{margin-bottom:0}
+.info-section strong{color:var(--f1-red)}
+@media(max-width:700px){.app{gap:24px}}
